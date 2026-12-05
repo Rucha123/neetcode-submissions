@@ -1,0 +1,25 @@
+class Solution:
+    def findItinerary(self, tickets: List[List[str]]) -> List[str]:
+
+        res=[]
+        adj=defaultdict(list)
+
+        for i,j in tickets:
+            adj[i].append(j)
+
+        for i,j in adj.items():
+            j.sort(reverse=True)
+
+        st=["JFK"]
+
+        while st:
+            cur=st[-1]
+            if not adj[cur]:
+                res.append(st.pop())  
+            else:
+                st.append(adj[cur].pop())
+
+        return res[::-1]
+
+
+        
